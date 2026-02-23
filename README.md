@@ -1,4 +1,4 @@
-ompiler Design: Top-Down and Bottom-Up Parsing
+Compiler Design: Top-Down and Bottom-Up Parsing
 
 This project demonstrates two important parsing techniques used in compiler design:
 
