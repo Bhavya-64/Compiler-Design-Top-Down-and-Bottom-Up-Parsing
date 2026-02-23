@@ -1,148 +1,138 @@
-🌍 Multilingual Neural Machine Translator
+ompiler Design: Top-Down and Bottom-Up Parsing
 
-A powerful Neural Machine Translation (NMT) web application built using Streamlit, powered by Facebook’s NLLB-200 model, with integrated Emotion Analysis and Abbreviation Expansion.
+This project demonstrates two important parsing techniques used in compiler design:
 
-🚀 Application Features
+Top-Down Parsing
 
-Translate text across 20+ global languages
+Bottom-Up Parsing
 
-Upload .txt and .docx documents
+The implementation is written in Python and shows how expressions are tokenized and parsed using grammar rules.
 
-Automatic Abbreviation Expansion
-(WHO → World Health Organization)
+Project Overview
 
-Emotion Detection (Anger, Joy, Sadness, etc.)
+Parsing is a core phase of a compiler where a sequence of tokens is analyzed according to grammar rules.
+This project compares two approaches:
 
-Emotion Probability Graph
+Top-Down Parser – starts from the start symbol and tries to derive the input string.
 
-Fast and interactive UI using Streamlit
+Bottom-Up Parser – starts from the input string and reduces it to the start symbol.
 
-🧠 Models Used
-🌐 Translation Model
+Both approaches are implemented using arithmetic expressions.
 
-facebook/nllb-200-distilled-600M
+Example expression:
 
-Supports 200 languages
+3 + 4 * 5
+Files in the Project
+TOA_IM(Top down).ipynb
+TOA_IM-PLEMENTATION.ipynb
+Top Down Notebook
 
-Transformer based sequence-to-sequence model
+Implements a parser that:
 
-High quality multilingual translation
+Reads tokens
 
-🎭 Emotion Detection Model
+Checks grammar rules
 
-j-hartmann/emotion-english-distilroberta-base
+Builds the parse structure from root to leaves.
 
-Multi-class emotion classification
+Bottom Up Notebook
 
-Detects emotions from translated text
+Implements:
 
-🔠 Abbreviation Expansion
+Tokenization using regex
 
-Before translation, abbreviations are automatically expanded.
+Reduction rules
 
-Example
+Expression evaluation through grammar reduction.
 
-Input
+Top-Down Parsing
 
-WHO and UN are working together
+Top-down parsing begins from the start symbol and tries to match the input expression step by step.
 
-Expanded Internally
+Main components in the code:
 
-World Health Organization and United Nations are working together
+Parser class
 
-Then translated accurately.
+Token navigation
 
-📸 Output
+Grammar rule checking
 
-(Add your screenshots here)
+Recursive parsing
 
-Example:
+Concept used:
 
-images/output1.png
-images/output2.png
-🌎 Supported Languages
+E → E + T | E - T | T
+T → T * F | T / F | F
+F → (E) | number
+Bottom-Up Parsing
 
-English
+Bottom-up parsing works in the opposite direction.
 
-Hindi
+Steps:
 
-Tamil
+Tokenize the input expression
 
-Telugu
+Apply reduction rules
 
-Marathi
+Convert tokens into grammar symbols
 
-Bengali
+Reduce until reaching the start symbol.
 
-Gujarati
+Example tokenization:
 
-Kannada
+Input: 3+4*5
+Tokens: [3, +, 4, *, 5]
 
-Malayalam
+Then reductions are applied according to grammar rules.
 
-Punjabi
-
-Oriya
-
-Assamese
-
-French
-
-German
-
-Spanish
-
-Arabic
-
-Portuguese
-
-Russian
-
-Japanese
-
-Chinese
-
-🛠 Tech Stack
+Technologies Used
 
 Python
 
-Streamlit
+Regular Expressions
 
-HuggingFace Transformers
+Jupyter Notebook
 
-PyTorch
+Basic Compiler Design Concepts
 
-Matplotlib
+How to Run
 
-NLLB-200
+Install Python
 
-DistilRoBERTa
+Open Jupyter Notebook
 
-⚙ Installation
+pip install notebook
+jupyter notebook
 
-Clone the repository
+Open the notebooks
 
-git clone https://github.com/BharkaviPM/multilingual-translator.git
-cd multilingual-translator
+TOA_IM(Top down).ipynb
+TOA_IM-PLEMENTATION.ipynb
 
-Install dependencies
+Run the cells to see parsing results.
 
-pip install -r requirements.txt
-▶ Run the Application
-streamlit run app.py
+Learning Objectives
 
-Open in browser
+This project helps understand:
 
-http://localhost:8501
-🔮 Future Improvements
+Lexical tokenization
 
-Real-time translation streaming
+Context-free grammar
 
-Speech-to-text support
+Recursive parsing
 
-Text-to-speech output
+Expression evaluation
 
-Custom abbreviation learning
+Difference between parsing strategies
 
-Deployment on Streamlit Cloud
+Future Improvements
 
+Add parse tree visualization
+
+Support more grammar rules
+
+Convert to a full compiler front-end
+
+Add error handling
+
+Build GUI for expression parsing
